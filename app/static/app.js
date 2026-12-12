@@ -13,7 +13,7 @@ const liveBubble = { user: null, agent: null };
 
 // ------------------------------------------------------------ connection
 function connect() {
-  // The page can be served from another address than the voice server (see hosting/README).
+  // The page can be served from another address than the voice server (see the README).
   const backend = document.querySelector('meta[name="backend"]')?.content;
   ws = new WebSocket(backend ? `${backend}/ws` : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   ws.binaryType = "arraybuffer";
