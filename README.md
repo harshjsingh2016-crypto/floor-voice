@@ -1,6 +1,7 @@
-# Floor Voice
+# Production Sahayak
 
-A voice agent for the production floor of a garment factory, built on the Gemini Live API.
+A voice assistant ("sahayak" is Hindi for assistant) for the production floor of a garment factory, built on
+the Gemini Live API.
 
 The floor manager speaks the day's work. The agent saves it, says whether the pace and the sequence were right,
 says what to cut or sew next, and tells the brand the same day when a delivery date moves.
@@ -24,7 +25,7 @@ Two things are missing today:
 2. **The brand hears late.** The day's work goes into a paper register, is keyed into the factory's system, and
    reaches the brand as a compiled update every one to four days.
 
-Floor Voice closes both gaps with one spoken update a day:
+Production Sahayak closes both gaps with one spoken update a day:
 
 - **To the floor:** the sequence, worked out again from current demand, limited to what has fabric or cut panels ready.
 - **To the brand:** delivery dates recalculated from work actually done, not from an estimate.

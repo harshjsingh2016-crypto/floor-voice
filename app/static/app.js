@@ -1,4 +1,4 @@
-// Floor Voice: browser side. Captures the microphone, plays the agent's voice,
+// Production Sahayak: browser side. Captures the microphone, plays the agent's voice,
 // and draws the cards and tabs from the events the server sends.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -55,6 +55,8 @@ function drawTranscript(ev) {
   if (!el) el = liveBubble[ev.role] = addNode("div", `say ${ev.role} live`, "");
   if (ev.final) { el.textContent = ev.text; closeBubble(ev.role); }
   else { el.textContent += ev.text; $("stream").scrollTop = $("stream").scrollHeight; }
+  // The agent is told to say "P.O." as two letters; on screen it reads "PO", like the cards.
+  if (ev.role === "agent") el.textContent = el.textContent.replace(/\bP\.\s?O\.?(?=[\s\d]|$)/g, "PO");
 }
 function closeBubble(role) { liveBubble[role]?.classList.remove("live"); liveBubble[role] = null; }
 

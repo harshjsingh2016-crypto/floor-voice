@@ -37,7 +37,7 @@ VOICE_READY = bool(os.getenv("GOOGLE_CLOUD_PROJECT") or os.getenv("GOOGLE_API_KE
 DIRECT_TOOLS = os.getenv("DEMO_DIRECT") == "1"  # lets the screen call tools without the model, for testing
 MAX_SESSION_SECONDS = int(os.getenv("MAX_SESSION_SECONDS", "600"))  # one voice session ends after this long
 
-app = FastAPI(title="Factory Floor Voice Agent")
+app = FastAPI(title="Production Sahayak")
 sessions = InMemorySessionService()
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 

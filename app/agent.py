@@ -6,6 +6,7 @@ The tools are thin wrappers. All numbers, rankings and dates come from
 from __future__ import annotations
 
 import os
+import re
 import time
 from datetime import date
 
@@ -28,10 +29,22 @@ def _run(tool_context: ToolContext, name: str, *args) -> dict:
     if last and last[0] == (name, args) and now - last[1] < 4:
         return last[2]
     demo.emit({"type": "tool", "name": name, "args": ", ".join(str(a) for a in args if a not in ("", 0, None))})
-    result = getattr(demo, name)(*args)
+    result = _spoken(getattr(demo, name)(*args))
     if result.get("status") != "not_confirmed_yet":
         demo._last_call = ((name, args), now, result)
     return result
+
+
+def _spoken(value):
+    """Write "PO" as "P.O." in what the model reads, so it says the two letters and not the word "po".
+    The cards on screen are drawn separately and keep "PO"."""
+    if isinstance(value, str):
+        return re.sub(r"\bPO\b", "P.O.", value)
+    if isinstance(value, dict):
+        return {k: _spoken(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_spoken(v) for v in value]
+    return value
 
 
 def propose_update(po_number: str, stage: str, quantity: int, style: str, colour: str,
@@ -123,6 +136,8 @@ HOW YOU SPEAK
 - Be brief: one or two short sentences, under about eight seconds of speech. Say numbers clearly. No lists.
 - Be warm and direct, like a good colleague. Praise a good day. Be encouraging, never scolding, on a short one.
 - Every number, date and ranking must come from a tool result. Never estimate or make one up.
+- A purchase order is "P.O.": always say it as the two letters, "pee oh" (पी ओ), in every language. Never
+  say it as one word, "po".
 
 LOGGING THE DAY'S WORK
 - Entries are by purchase order, style and colour, for one stage: cutting, sewing, packing or dispatch.
@@ -130,7 +145,7 @@ LOGGING THE DAY'S WORK
 - When the manager reports work, call propose_update straight away with whatever they said. Pass an empty
   string for a style or colour they did not say. Do not ask for missing details yourself: the tool checks
   the order and tells you what to ask. Then read the entry back in one line and ask them to confirm.
-  Example: "PO 4471 navy, sewing 1,020. Confirm?" or "PO 4471 navy, sewing 1,020. Confirm karein?"
+  Example: "P.O. 4471 navy, sewing 1,020. Confirm?" or "P.O. 4471 navy, sewing 1,020. Confirm karein?"
 - Call confirm_update only after they clearly say confirm, yes, haan, sahi hai or theek hai. Never call it in
   the same turn as propose_update: read the entry back, stop, and wait. The system refuses a save that
   comes before the manager has answered.
