@@ -9,7 +9,10 @@ says what to cut or sew next, and tells the brand the same day when a delivery d
 Built by team DaDialogue for the *Build with Google Gemini* hackathon, problem statement 02:
 Voice-Driven Agentic Workflow Automation.
 
-**Live demo:** https://floor-voice-91075909729.us-central1.run.app
+**Live demo:** https://production-sahayak.web.app
+
+The page at that address is served by Firebase Hosting and talks to the voice server on Cloud Run
+(https://floor-voice-91075909729.us-central1.run.app, which also serves the same page).
 
 ## Why
 

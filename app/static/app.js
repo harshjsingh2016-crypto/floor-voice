@@ -13,7 +13,9 @@ const liveBubble = { user: null, agent: null };
 
 // ------------------------------------------------------------ connection
 function connect() {
-  ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+  // The page can be served from another address than the voice server (see hosting/README).
+  const backend = document.querySelector('meta[name="backend"]')?.content;
+  ws = new WebSocket(backend ? `${backend}/ws` : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   ws.binaryType = "arraybuffer";
   ws.onmessage = (m) => (typeof m.data === "string" ? onEvent(JSON.parse(m.data)) : onAudio(m.data));
   ws.onclose = () => { stopMic(); setVoice(false); status("Connection closed. Reload the page to start again.", 0); };
