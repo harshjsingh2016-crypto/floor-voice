@@ -98,6 +98,33 @@ gcloud run deploy floor-voice --source . --region us-central1 --allow-unauthenti
   --set-env-vars GOOGLE_GENAI_USE_ENTERPRISE=True,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=us-central1
 ```
 
+## What a spoken update costs
+
+Measured on 13 December 2026. The app was run locally against `gemini-3.8-live` on Vertex AI, and the token counts
+that Gemini returns with each reply were written to a file. One update was four spoken exchanges: ask what to sew
+next, log a sewing quantity, confirm it, and report a fabric rejection. It took about 70 seconds from start to finish.
+
+| Tokens billed | Run 1 | Run 2 | Price per 1M tokens |
+|---|---|---|---|
+| Text in (instructions, tool results, earlier turns) | 18,131 | 20,043 | $0.75 |
+| Audio in | 4,396 | 3,865 | $3.00 |
+| Audio out | 806 | 621 | $12.00 |
+| Text out and reasoning | 1,172 | 1,283 | $4.50 |
+| **Total** | **24,505** | **25,812** | |
+| **Cost of the update** | **$0.042** | **$0.040** | |
+
+- **About ₹4 an update**, at an assumed ₹90 to the dollar.
+- **Most of the tokens are text in.** The Live API bills the whole conversation so far on every turn, and each
+  exchange is two model turns: the tool call, then the spoken reply. The instructions and tool descriptions alone
+  are about 1,900 tokens, sent eight or nine times in one update.
+- **A month for 40 sewing lines:** 40 lines × 26 working days × one update a day is 1,040 updates, about ₹4,000 of
+  model cost. With an estimate of ₹2,000 for hosting on Cloud Run (not measured), that is about ₹6,000 a month.
+- **Limits of this measurement:** two runs, in English, with test speech from a speech synthesiser. A longer update
+  costs more than in proportion, because earlier turns are billed again on each new turn.
+
+Prices are from the "Gemini 3.8 Live API" rows of Google Cloud's
+[pricing page](https://cloud.google.com/model-garden/pricing), read on 13 December 2026.
+
 ## What this prototype does not do
 
 - **One combined system is assumed.** In practice the factory's system and the brand's are separate; a link between
